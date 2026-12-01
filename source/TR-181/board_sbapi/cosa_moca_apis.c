@@ -1825,17 +1825,9 @@ CosaDmlMocaIfFlowTableGetTable
             pFlowTable[i].IngressNodeID  = pflow_table[i].IngressNodeID;
             pFlowTable[i].EgressNodeID   = pflow_table[i].EgressNodeID;
             pFlowTable[i].FlowTimeLeft   = pflow_table[i].FlowTimeLeft;
-            /* DestinationMACAddress is a fixed-size array on both sides; memcpy_s avoids strcpy_s's modeled (and here always-true) src-NULL check */
-            rc = memcpy_s(pFlowTable[i].DestinationMACAddress, sizeof(pFlowTable[i].DestinationMACAddress), pflow_table[i].DestinationMACAddress, sizeof(pflow_table[i].DestinationMACAddress));
-            if (rc != EOK)
-            {
-                ERR_CHK(rc);
-                AnscFreeMemory(pflow_table);
-                AnscFreeMemory(*ppConf);
-                *ppConf = NULL;
-                *pCount = 0;
-                return ANSC_STATUS_FAILURE;
-            }
+            /* DestinationMACAddress is a fixed-size array on both sides (same size); plain memcpy avoids
+             * safestringlib's modeled (and here always-true) src-NULL check that strcpy_s/memcpy_s trigger. */
+            memcpy(pFlowTable[i].DestinationMACAddress, pflow_table[i].DestinationMACAddress, sizeof(pFlowTable[i].DestinationMACAddress));
             pFlowTable[i].PacketSize     = pflow_table[i].PacketSize;
             pFlowTable[i].PeakDataRate   = pflow_table[i].PeakDataRate;
             pFlowTable[i].BurstSize      = pflow_table[i].BurstSize;

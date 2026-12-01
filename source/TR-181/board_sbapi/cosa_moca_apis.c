@@ -1825,7 +1825,8 @@ CosaDmlMocaIfFlowTableGetTable
             pFlowTable[i].IngressNodeID  = pflow_table[i].IngressNodeID;
             pFlowTable[i].EgressNodeID   = pflow_table[i].EgressNodeID;
             pFlowTable[i].FlowTimeLeft   = pflow_table[i].FlowTimeLeft;
-            rc = STRCPY_S_NOCLOBBER(pFlowTable[i].DestinationMACAddress, sizeof(pFlowTable[i].DestinationMACAddress), pflow_table[i].DestinationMACAddress);
+            /* DestinationMACAddress is a fixed-size array, not a pointer; use strcpy_s directly to avoid a no-op NULL check */
+            rc = strcpy_s(pFlowTable[i].DestinationMACAddress, sizeof(pFlowTable[i].DestinationMACAddress), pflow_table[i].DestinationMACAddress);
             if (rc != EOK)
             {
                 ERR_CHK(rc);

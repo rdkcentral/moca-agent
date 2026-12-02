@@ -1817,7 +1817,6 @@ CosaDmlMocaIfFlowTableGetTable
     {
         unsigned int i;
         PCOSA_DML_MOCA_FLOW pFlowTable = *ppConf;
-        errno_t rc = -1;
 
         for (i = 0; i < *pCount; i++)
         {

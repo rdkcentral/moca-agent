@@ -1831,8 +1831,14 @@ CosaDmlMocaIfFlowTableGetTable
             pFlowTable[i].PeakDataRate   = pflow_table[i].PeakDataRate;
             pFlowTable[i].BurstSize      = pflow_table[i].BurstSize;
             pFlowTable[i].FlowTag        = pflow_table[i].FlowTag;
+
+            AnscTraceWarning(("%s: [%u] FlowID:%lu IngressNodeID:%lu EgressNodeID:%lu DestinationMACAddress:%s\n",
+                __FUNCTION__, i, pFlowTable[i].FlowID, pFlowTable[i].IngressNodeID,
+                pFlowTable[i].EgressNodeID, pFlowTable[i].DestinationMACAddress));
         }
     }
+
+    AnscTraceWarning(("%s: translated %lu MoCA flow table entries\n", __FUNCTION__, *pCount));
 
     AnscFreeMemory(pflow_table);
 
